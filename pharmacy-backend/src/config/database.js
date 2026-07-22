@@ -1,6 +1,17 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
+/**
+ Creamos una instacia de sequalize conectada a MySQL. 
+ Utilizamos las siguientes variables
+
+  @param String DB_NAME se utiliza para tomar la base de datos.
+  @param String DB_USER se utiliza para el usuario
+  @param String DB_PASSWORD se usa pa la contra
+  @returns vacio, solo conecta con la instancia de la base de datos.
+**/
+
+
 const sequelize = new Sequelize(
   process.env.DB_NAME,
   process.env.DB_USER,
