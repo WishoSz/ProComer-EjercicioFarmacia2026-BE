@@ -239,6 +239,23 @@ CREATE TABLE detalle_metodos_pago (
 
 SET FOREIGN_KEY_CHECKS = 1;
 
+DROP TABLE IF EXISTS descuento;
+CREATE TABLE descuento (
+  id_descuento      INT AUTO_INCREMENT PRIMARY KEY,
+  nombre_descuento  VARCHAR(150)  NOT NULL,
+  tipo_descuento    ENUM('porcentaje','monto_fijo') NOT NULL,
+  valor_descuento   DECIMAL(10,2) NOT NULL,
+  id_medicamento    INT           NULL, -- NULL = promoción global (todos los medicamentos)
+  fecha_inicio      DATE          NOT NULL,
+  fecha_fin         DATE          NOT NULL,
+  estado_descuento  TINYINT(1)    NOT NULL DEFAULT 1,
+  createdAt         DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt         DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_descuento_medicamento
+    FOREIGN KEY (id_medicamento) REFERENCES medicamento(id_medicamento)
+    ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 -- =========================================================================
 -- DATOS INICIALES (catálogos básicos para empezar a trabajar)
 -- =========================================================================
@@ -265,4 +282,6 @@ INSERT INTO presentacion (nombre_presentacion) VALUES
 -- Usuario administrador de ejemplo (password: admin123, ya hasheado con bcrypt).
 -- Si prefieres crearlo desde la aplicación, elimina este INSERT.
 INSERT INTO usuarios (usuario, password, nombre_usuario, estado_usuario, id_rol) VALUES
-  ('admin', '$2a$10$CwTycUXWue0Thq9StjUM0uJ8Y5x9CyPZBqQVBcqz2mS4S5S3z8lZG', 'Administrador General', 1, 1);
+  ('admin', '$2a$10$Ycnr.YYiQAWWTq5QbKcCqOIBz1.KUf/XCmkxssl3Oz7ofY2UOO6O.', 'Administrador General', 1, 1);
+
+

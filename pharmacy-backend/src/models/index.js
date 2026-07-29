@@ -1,5 +1,6 @@
 const sequelize = require('../config/database');
 
+const Descuento = require('./Descuento');
 const CasaMedica = require('./CasaMedica');
 const Proveedor = require('./Proveedor');
 const Presentacion = require('./Presentacion');
@@ -76,6 +77,10 @@ DetalleMetodoPago.belongsTo(Venta, { foreignKey: 'id_venta', as: 'venta' });
 MetodoPago.hasMany(DetalleMetodoPago, { foreignKey: 'id_metodo_pago', as: 'detalles' });
 DetalleMetodoPago.belongsTo(MetodoPago, { foreignKey: 'id_metodo_pago', as: 'metodoPago' });
 
+// Medicamento -> Descuento (id_medicamento puede ser NULL = descuento global)
+Medicamento.hasMany(Descuento, { foreignKey: 'id_medicamento', as: 'descuentos' });
+Descuento.belongsTo(Medicamento, { foreignKey: 'id_medicamento', as: 'medicamento' });
+
 module.exports = {
   sequelize,
   CasaMedica,
@@ -92,4 +97,5 @@ module.exports = {
   DetalleVenta,
   MetodoPago,
   DetalleMetodoPago,
+  Descuento,
 };
