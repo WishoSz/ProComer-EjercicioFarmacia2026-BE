@@ -43,7 +43,18 @@ router.use('/compras', genericRouter(compraController, { readRoles: [ADMIN, BODE
 router.use('/detalle-compras', genericRouter(detalleCompraController, { readRoles: [ADMIN, BODEGUERO], writeRoles: [ADMIN, BODEGUERO] }));
 
 router.use('/clientes', genericRouter(clienteController, { readRoles: [ADMIN, VENDEDOR], writeRoles: [ADMIN, VENDEDOR] }));
-router.use('/ventas', genericRouter(ventaController, { readRoles: [ADMIN, VENDEDOR], writeRoles: [ADMIN, VENDEDOR] }));
+router.use('/ventas', (() => {
+  const ventaRouter = Router();
+  const vRead = [authenticate, authorize(ADMIN, VENDEDOR)];
+  const vWrite = [authenticate, authorize(ADMIN, VENDEDOR)];
+  ventaRouter.get('/', ...vRead, ventaController.getAll);
+  ventaRouter.get('/:id/detalle-completo', ...vRead, ventaController.getDetalleCompleto);
+  ventaRouter.get('/:id', ...vRead, ventaController.getOne);
+  ventaRouter.post('/', ...vWrite, ventaController.create);
+  ventaRouter.put('/:id', ...vWrite, ventaController.update);
+  ventaRouter.delete('/:id', ...vWrite, ventaController.remove);
+  return ventaRouter;
+})());
 
 // Detalle de ventas: router a mano porque necesita la ruta extra
 // GET /calcular-precio, que DEBE ir antes de GET /:id.
